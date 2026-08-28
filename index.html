@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quaintaim Pro — Amazon FBA Operations Automation</title>
-<meta name="description" content="Quaintaim Pro builds automated operational systems for Amazon FBA sellers — inventory sync, customer service, repricing, and reporting.">
+<meta name="description" content="Quaintaim Pro builds automated operational systems for Amazon FBA sellers — inventory sync, customer service, repricing, advertising, and reporting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -120,7 +120,14 @@
   .service-tag{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--amber); letter-spacing:0.06em; margin-bottom:14px; display:block; }
   .service-card h3{ font-size:20px; font-weight:600; margin-bottom:10px; letter-spacing:-0.01em; }
   .service-card p{ color:var(--ink-dim); font-size:14.5px; }
-  @media (max-width:760px){ .services-grid{ grid-template-columns:1fr; } }
+  .service-card--wide{ grid-column:1 / -1; }
+  .service-more{
+    display:inline-flex; align-items:center; gap:6px; margin-top:16px;
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--amber);
+    text-decoration:none; border-bottom:1px solid transparent; transition:border-color .2s;
+  }
+  .service-more:hover, .service-more:focus-visible{ border-color:var(--amber); outline:none; }
+  @media (max-width:760px){ .services-grid{ grid-template-columns:1fr; } .service-card--wide{ grid-column:1; } }
 
   /* ---------- APPROACH ---------- */
   .approach-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
@@ -166,7 +173,7 @@
   <div class="wrap">
     <div class="eyebrow">Amazon FBA Operations</div>
     <h1>We build the systems that run your <em>Amazon store</em> while you sleep.</h1>
-    <p class="hero-sub">Quaintaim Pro designs and operates automated workflows for FBA sellers — order tracking, inventory alerts, repricing, and reporting, built on real infrastructure, not guesswork.</p>
+    <p class="hero-sub">Quaintaim Pro designs and operates automated workflows for FBA sellers — order tracking, inventory alerts, repricing, advertising, and reporting, built on real infrastructure, not guesswork.</p>
     <div class="hero-ctas">
       <a href="#contact" class="btn-primary">Talk to us about your store</a>
       <a href="#services" class="btn-ghost">See what we automate</a>
@@ -209,7 +216,7 @@
 <section id="services">
   <div class="wrap">
     <div class="section-head">
-      <h2>Four operational problems, automated end to end.</h2>
+      <h2>Five operational problems, automated end to end.</h2>
       <span class="section-num mono">01 — Services</span>
     </div>
     <div class="services-grid">
@@ -232,6 +239,12 @@
         <span class="service-tag mono">VISIBILITY</span>
         <h3>Reporting &amp; Analytics</h3>
         <p>Weekly performance summaries — sales, ad spend, inventory health — written in plain language, not raw spreadsheets.</p>
+      </div>
+      <div class="service-card service-card--wide">
+        <span class="service-tag mono">ADVERTISING</span>
+        <h3>Amazon Advertising Management</h3>
+        <p>Sponsored Products, Sponsored Brands, and Sponsored Display managed end to end — keyword and search term research, campaign structure, bid and budget management, negative keywords, and ACOS/ROAS optimization, with weekly/monthly reporting.</p>
+        <a href="advertising.html" class="service-more">View what we manage →</a>
       </div>
     </div>
   </div>

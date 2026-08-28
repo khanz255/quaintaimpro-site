@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Advertising Management — Quaintaim Pro</title>
+<meta name="description" content="Quaintaim Pro manages Amazon Sponsored Products, Sponsored Brands, and Sponsored Display — keyword research, bid optimization, budget management, and ACOS/ROAS reporting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#EFEDE6;
+    --ink-dim:#9CA3AE;
+    --bg:#11141B;
+    --bg-raised:#171B24;
+    --line:#282E3A;
+    --amber:#E7A23D;
+    --amber-dim:#5B4A2C;
+    --green:#4E9B7D;
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; }
+  img{max-width:100%;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; }
+  }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(17,20,27,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:600; font-size:18px; letter-spacing:-0.01em; text-decoration:none; }
+  .brand-mark{ width:10px; height:10px; background:var(--amber); border-radius:1px; flex-shrink:0; }
+  .navlinks{ display:flex; gap:36px; font-size:14px; color:var(--ink-dim); }
+  .navlinks a{ text-decoration:none; transition:color .2s; }
+  .navlinks a:hover, .navlinks a:focus-visible{ color:var(--ink); outline:none; }
+  .nav-cta{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--bg);
+    background:var(--amber); padding:9px 16px; border-radius:var(--radius);
+    text-decoration:none; font-weight:500; transition:opacity .2s;
+  }
+  .nav-cta:hover, .nav-cta:focus-visible{ opacity:0.85; outline:none; }
+  @media (max-width:760px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:96px 0 40px; position:relative; overflow:hidden; }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:0.08em;
+    color:var(--amber); text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:16px; height:1px; background:var(--amber); display:inline-block; }
+  h1{
+    font-size:clamp(34px, 5vw, 54px); font-weight:600; letter-spacing:-0.025em; line-height:1.08;
+    max-width:820px; margin-bottom:26px;
+  }
+  h1 em{ font-style:normal; color:var(--amber); }
+  .hero-sub{ font-size:18px; color:var(--ink-dim); max-width:620px; margin-bottom:38px; }
+  .hero-ctas{ display:flex; gap:16px; align-items:center; flex-wrap:wrap; margin-bottom:20px; }
+  .btn-primary{
+    background:var(--amber); color:#11141B; font-weight:600; font-size:15px;
+    padding:14px 26px; border-radius:var(--radius); text-decoration:none; transition:transform .18s, opacity .18s;
+    display:inline-block;
+  }
+  .btn-primary:hover, .btn-primary:focus-visible{ transform:translateY(-1px); opacity:0.92; outline:none; }
+  .btn-ghost{
+    color:var(--ink); font-size:15px; text-decoration:none; border-bottom:1px solid var(--line);
+    padding-bottom:2px; transition:border-color .2s;
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible{ border-color:var(--ink); outline:none; }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:76px 0; border-top:1px solid var(--line); }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:44px; flex-wrap:wrap; }
+  .section-head h2{ font-size:clamp(24px,3vw,32px); font-weight:600; letter-spacing:-0.02em; max-width:560px; }
+  .section-num{ font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ink-dim); }
+
+  /* ---------- MANAGE LIST ---------- */
+  .manage-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .manage-item{ background:var(--bg); padding:22px 26px; display:flex; align-items:baseline; gap:14px; }
+  .manage-item .idx{ font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--amber); flex-shrink:0; }
+  .manage-item span.label{ font-size:16px; font-weight:500; letter-spacing:-0.005em; }
+  @media (max-width:760px){ .manage-grid{ grid-template-columns:1fr; } }
+
+  .honesty-note{
+    margin-top:44px; padding:24px 26px; background:var(--bg-raised); border:1px solid var(--line);
+    border-left:2px solid var(--amber); font-size:14.5px; color:var(--ink-dim); max-width:760px;
+  }
+  .honesty-note strong{ color:var(--ink); font-weight:500; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-inner{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; }
+  .contact-inner h2{ font-size:clamp(28px,4vw,44px); font-weight:600; letter-spacing:-0.02em; max-width:480px; margin-bottom:20px; }
+  .contact-inner p{ color:var(--ink-dim); max-width:420px; margin-bottom:28px; }
+  .contact-meta{ font-family:'IBM Plex Mono',monospace; font-size:13.5px; color:var(--ink-dim); display:flex; flex-direction:column; gap:8px; text-align:right; }
+  .contact-meta a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); }
+  .contact-meta a:hover{ border-color:var(--amber); color:var(--amber); }
+  @media (max-width:760px){ .contact-inner{ flex-direction:column; align-items:flex-start; } .contact-meta{ text-align:left; } }
+
+  footer{ border-top:1px solid var(--line); padding:28px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-dim); flex-wrap:wrap; gap:10px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="brand"><span class="brand-mark"></span>Quaintaim Pro</a>
+    <div class="navlinks">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Amazon Advertising</div>
+    <h1>Sponsored ads that get <em>managed</em>, not just launched.</h1>
+    <p class="hero-sub">We run and optimize your Amazon ad account end to end — keyword research, campaign structure, bids, budgets, and negative keywords — so spend goes toward what's actually converting.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Talk to us about your ad account</a>
+      <a href="index.html" class="btn-ghost">← Back to home</a>
+    </div>
+  </div>
+</header>
+
+<section id="manage">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What We Manage</h2>
+      <span class="section-num mono">Amazon Advertising Management</span>
+    </div>
+    <div class="manage-grid">
+      <div class="manage-item"><span class="idx mono">01</span><span class="label">Sponsored Products</span></div>
+      <div class="manage-item"><span class="idx mono">02</span><span class="label">Sponsored Brands</span></div>
+      <div class="manage-item"><span class="idx mono">03</span><span class="label">Sponsored Display</span></div>
+      <div class="manage-item"><span class="idx mono">04</span><span class="label">Keyword &amp; Search Term Research</span></div>
+      <div class="manage-item"><span class="idx mono">05</span><span class="label">Campaign Structure</span></div>
+      <div class="manage-item"><span class="idx mono">06</span><span class="label">Bid Optimization</span></div>
+      <div class="manage-item"><span class="idx mono">07</span><span class="label">Budget Management</span></div>
+      <div class="manage-item"><span class="idx mono">08</span><span class="label">Negative Keyword Optimization</span></div>
+      <div class="manage-item"><span class="idx mono">09</span><span class="label">ACOS / ROAS Optimization</span></div>
+      <div class="manage-item"><span class="idx mono">10</span><span class="label">Weekly/Monthly Reporting</span></div>
+    </div>
+
+    <div class="honesty-note">
+      <strong>How changes ship:</strong> Bid, budget, and keyword changes run on a review schedule inside limits you set — every adjustment is logged, and nothing moves outside the guardrails you approve.
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-inner">
+      <div>
+        <h2>Let's look at your ad account together.</h2>
+        <p>Send us your current campaign structure and spend — we'll tell you honestly what's worth optimizing.</p>
+        <a href="mailto:info@quaintaim.pro" class="btn-primary">info@quaintaim.pro</a>
+      </div>
+      <div class="contact-meta">
+        <span>Quaintaim Pro</span>
+        <span>Dhaka, Bangladesh</span>
+        <a href="mailto:info@quaintaim.pro">info@quaintaim.pro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Quaintaim Pro</span>
+    <span>Amazon FBA Operations Automation</span>
+    <a href="/privacy.html">Privacy Policy</a>
+  </div>
+</footer>
+
+</body>
+</html>
